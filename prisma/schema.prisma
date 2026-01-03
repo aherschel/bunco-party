@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+    output   = "../generated/prisma"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DATABASE_URL")
+}
+
+model Player {
+    id         Int      @id @default(autoincrement())
+    name       String
+    tableNum   Int      // 1, 2, or 3
+    seatNum    Int      // 1-4 at each table
+    wins       Int      @default(0)
+    losses     Int      @default(0)
+    buncos     Int      @default(0)
+    babyBuncos Int      @default(0)
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    @@unique([tableNum, seatNum])
+    @@index([wins])
+}
+
+model GameState {
+    id           Int      @id @default(autoincrement())
+    currentRound Int      @default(1)
+    isActive     Boolean  @default(true)
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
